@@ -8,7 +8,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\HarborCoffee\HarborCoffee.csproj" />
-    <PackageReference Include="AppMare.MauiWeb" Version="1.0.8" />
+    <PackageReference Include="AppMare.MauiWeb" Version="1.0.9" />
     <!-- Only the website talks to the database, so only this project references SQLite. -->
     <PackageReference Include="Microsoft.Data.Sqlite" Version="11.0.1" />
   </ItemGroup>

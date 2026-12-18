@@ -8,7 +8,8 @@
              x:DataType="vm:CoffeeViewModel"
              Title="{Binding Coffee.Name}"
              Style="{StaticResource Page}"
-             mw:Seo.Description="{Binding Coffee.Description}">
+             mw:Seo.Description="{Binding Coffee.Description}"
+             mw:Seo.NotFound="{Binding IsMissing}">
     <ScrollView>
         <VerticalStackLayout Style="{StaticResource Column}">
             <Label Text="{Binding Coffee.Origin}" Style="{StaticResource Small}" CharacterSpacing="2" />

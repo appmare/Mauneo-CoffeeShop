@@ -21,6 +21,8 @@ app.MapMauiWeb(() => MauiProgram.CreateMauiApp(b =>
 }), options =>
 {
     options.Title = "Harbor Coffee";
+    // "Menu · Harbor Coffee" in browser tabs and search results; the app's own tabs keep "Menu".
+    options.TitleFormat = "{0} · Harbor Coffee";
     options.Description = "Small-batch coffee roasted twice a week by the harbor.";
     options.ThemeColor = "#F7F1E8";
     options.ColorScheme = "light";
