@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\HarborCoffee\HarborCoffee.csproj" />
+    <PackageReference Include="AppMare.MauiWeb" Version="1.0.7" />
+    <!-- Only the website talks to the database, so only this project references SQLite. -->
+    <PackageReference Include="Microsoft.Data.Sqlite" Version="11.0.1" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- The app's fonts, images and raw files, served by MauiWeb from Resources/ next to the server. -->
+    <None Include="..\HarborCoffee\Resources\**" CopyToOutputDirectory="PreserveNewest" Link="Resources\%(RecursiveDir)%(Filename)%(Extension)" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Keeps XAML and bindings working in a NativeAOT publish (dotnet publish -p:PublishAot=true). -->
+    <TrimmerRootAssembly Include="Microsoft.Maui.Controls" />
+    <TrimmerRootAssembly Include="Microsoft.Maui.Controls.Xaml" />
+    <TrimmerRootAssembly Include="Microsoft.Maui" />
+    <TrimmerRootAssembly Include="MauiWeb" />
+    <TrimmerRootAssembly Include="MauiWeb.Controls" />
+    <TrimmerRootAssembly Include="HarborCoffee" />
+  </ItemGroup>
+
+</Project>

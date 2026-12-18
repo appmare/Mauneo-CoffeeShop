@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<local:SitePage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:mw="clr-namespace:MauiWeb;assembly=MauiWeb.Controls"
+             xmlns:local="clr-namespace:HarborCoffee.Pages"
+             xmlns:vm="clr-namespace:HarborCoffee.ViewModels"
+             x:Class="HarborCoffee.Pages.VisitPage"
+             x:DataType="vm:VisitViewModel"
+             Title="Visit"
+             Style="{StaticResource Page}"
+             mw:Seo.Description="The Harbor Coffee café and roastery on Quay Street: opening hours, and a form to send us a message.">
+    <ScrollView>
+        <VerticalStackLayout Style="{StaticResource Column}">
+            <Label Text="Visit the café" Style="{StaticResource Display}" SemanticProperties.HeadingLevel="Level1" />
+
+            <Border Style="{StaticResource Card}">
+                <VerticalStackLayout Spacing="6">
+                    <Label Text="12 Quay Street, by the old fish market" Style="{StaticResource Body}" />
+                    <Label Text="Monday to Friday 7:00–17:00 · Saturday and Sunday 8:00–15:00" Style="{StaticResource Small}" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Label Text="Send us a message" Style="{StaticResource Heading}" SemanticProperties.HeadingLevel="Level2" />
+            <Label Text="Name" Style="{StaticResource Small}" />
+            <Entry BackgroundColor="{StaticResource Paper}" Text="{Binding Name}" Placeholder="Your name" />
+            <Label Text="Email" Style="{StaticResource Small}" />
+            <Entry BackgroundColor="{StaticResource Paper}" Text="{Binding Email}" Placeholder="you@example.com" Keyboard="Email" />
+            <Label Text="Message" Style="{StaticResource Small}" />
+            <Editor BackgroundColor="{StaticResource Paper}" Text="{Binding Text}" Placeholder="A question, a wholesale order, a table for ten…" HeightRequest="120" />
+            <Button Text="Send" Command="{Binding SendCommand}" HorizontalOptions="Start" />
+            <Label Text="{Binding Status}" Style="{StaticResource Body}" />
+        </VerticalStackLayout>
+    </ScrollView>
+</local:SitePage>

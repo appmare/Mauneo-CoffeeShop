@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<local:SitePage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:mw="clr-namespace:MauiWeb;assembly=MauiWeb.Controls"
+             xmlns:local="clr-namespace:HarborCoffee.Pages"
+             xmlns:vm="clr-namespace:HarborCoffee.ViewModels"
+             x:Class="HarborCoffee.Pages.CoffeePage"
+             x:DataType="vm:CoffeeViewModel"
+             Title="{Binding Coffee.Name}"
+             Style="{StaticResource Page}"
+             mw:Seo.Description="{Binding Coffee.Description}">
+    <ScrollView>
+        <VerticalStackLayout Style="{StaticResource Column}">
+            <Label Text="{Binding Coffee.Origin}" Style="{StaticResource Small}" CharacterSpacing="2" />
+            <Label Text="{Binding Coffee.Name}" Style="{StaticResource Display}" SemanticProperties.HeadingLevel="Level1" />
+            <Label Text="{Binding Coffee.Description}" Style="{StaticResource Body}" />
+
+            <Border Style="{StaticResource Card}">
+                <Grid ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto,Auto" ColumnSpacing="24" RowSpacing="12">
+                    <Label Text="Tastes like" Style="{StaticResource Small}" />
+                    <Label Grid.Column="1" Text="{Binding Coffee.Notes}" Style="{StaticResource Body}" />
+                    <Label Grid.Row="1" Text="Roast" Style="{StaticResource Small}" />
+                    <Label Grid.Row="1" Grid.Column="1" Text="{Binding Coffee.Roast}" Style="{StaticResource Body}" />
+                    <Label Grid.Row="2" Text="250 g bag" Style="{StaticResource Small}" />
+                    <Label Grid.Row="2" Grid.Column="1" Text="{Binding Coffee.PriceText}" Style="{StaticResource Heading}" TextColor="{StaticResource Primary}" />
+                </Grid>
+            </Border>
+        </VerticalStackLayout>
+    </ScrollView>
+</local:SitePage>

@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="HarborCoffee.Web/HarborCoffee.Web.csproj" />
+  <Project Path="HarborCoffee/HarborCoffee.csproj" />
+</Solution>

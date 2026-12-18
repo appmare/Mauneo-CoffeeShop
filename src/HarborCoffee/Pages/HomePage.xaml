@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<local:SitePage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:mw="clr-namespace:MauiWeb;assembly=MauiWeb.Controls"
+             xmlns:local="clr-namespace:HarborCoffee.Pages"
+             x:Class="HarborCoffee.Pages.HomePage"
+             Title="Home"
+             Style="{StaticResource Page}"
+             mw:Seo.Description="Small-batch coffee roasted twice a week by the harbor. Order beans online or visit the café on Quay Street.">
+    <ScrollView>
+        <VerticalStackLayout Style="{StaticResource Column}">
+
+            <Label Text="ROASTED BY THE HARBOR SINCE 2019" Style="{StaticResource Small}" CharacterSpacing="2" />
+            <Label Text="Small-batch coffee, roasted twice a week."
+                   Style="{StaticResource Display}"
+                   SemanticProperties.HeadingLevel="Level1" />
+            <Label Style="{StaticResource Body}"
+                   Text="We roast on Tuesday and Friday in five-kilo batches and ship the same day. Pick a bag from the menu, or come by the café and taste them all." />
+
+            <HorizontalStackLayout Spacing="12">
+                <Button Text="See the menu" Clicked="OnMenuClicked" mw:Seo.Link="/menu" />
+                <Button Text="Visit the café" Clicked="OnVisitClicked" mw:Seo.Link="/visit"
+                        BackgroundColor="Transparent" TextColor="{StaticResource Primary}"
+                        BorderColor="{StaticResource Primary}" BorderWidth="1" />
+            </HorizontalStackLayout>
+
+            <Label Text="Why it tastes fresher" Style="{StaticResource Heading}" Margin="0,24,0,0"
+                   SemanticProperties.HeadingLevel="Level2" />
+            <FlexLayout Wrap="Wrap" JustifyContent="Start">
+                <Border Style="{StaticResource Card}" WidthRequest="280" Margin="0,0,16,16">
+                    <VerticalStackLayout Spacing="6">
+                        <Label Text="Roasted to order" Style="{StaticResource Heading}" FontSize="18" />
+                        <Label Text="Nothing sits on a shelf. Your bag is roasted in the week you order it." Style="{StaticResource Body}" FontSize="15" />
+                    </VerticalStackLayout>
+                </Border>
+                <Border Style="{StaticResource Card}" WidthRequest="280" Margin="0,0,16,16">
+                    <VerticalStackLayout Spacing="6">
+                        <Label Text="Shipped the same day" Style="{StaticResource Heading}" FontSize="18" />
+                        <Label Text="Bags leave the roastery a few hours after they cool." Style="{StaticResource Body}" FontSize="15" />
+                    </VerticalStackLayout>
+                </Border>
+                <Border Style="{StaticResource Card}" WidthRequest="280" Margin="0,0,16,16">
+                    <VerticalStackLayout Spacing="6">
+                        <Label Text="Five coffees, not fifty" Style="{StaticResource Heading}" FontSize="18" />
+                        <Label Text="A short menu we know well, changed with the harvests." Style="{StaticResource Body}" FontSize="15" />
+                    </VerticalStackLayout>
+                </Border>
+            </FlexLayout>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</local:SitePage>

@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<local:SitePage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:mw="clr-namespace:MauiWeb;assembly=MauiWeb.Controls"
+             xmlns:local="clr-namespace:HarborCoffee.Pages"
+             xmlns:vm="clr-namespace:HarborCoffee.ViewModels"
+             xmlns:models="clr-namespace:HarborCoffee.Models"
+             x:Class="HarborCoffee.Pages.MenuPage"
+             x:DataType="vm:MenuViewModel"
+             Title="Menu"
+             Style="{StaticResource Page}"
+             mw:Seo.Description="Five coffees from Ethiopia, Colombia, Brazil and Peru, roasted in small batches. Whole beans, shipped the day they are roasted.">
+    <ScrollView>
+        <VerticalStackLayout Style="{StaticResource Column}">
+            <Label Text="Menu" Style="{StaticResource Display}" SemanticProperties.HeadingLevel="Level1" />
+            <Label Text="Whole beans, 250 g bags. Roasted on Tuesday and Friday." Style="{StaticResource Body}" />
+
+            <VerticalStackLayout BindableLayout.ItemsSource="{Binding Coffees}" Spacing="12">
+                <BindableLayout.ItemTemplate>
+                    <DataTemplate x:DataType="models:Coffee">
+                        <!-- Seo.Link writes the row as a real link to the coffee's address, for search engines
+                             and Ctrl/Cmd-click. A plain tap still runs OnCoffeeTapped. -->
+                        <Border Style="{StaticResource Card}" mw:Seo.Link="{Binding Link}">
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="OnCoffeeTapped" />
+                            </Border.GestureRecognizers>
+                            <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto,Auto" ColumnSpacing="16" RowSpacing="4">
+                                <Label Text="{Binding Name}" Style="{StaticResource Heading}" SemanticProperties.HeadingLevel="Level2" />
+                                <Label Grid.Column="1" Text="{Binding PriceText}" Style="{StaticResource Heading}" TextColor="{StaticResource Primary}" />
+                                <Label Grid.Row="1" Grid.ColumnSpan="2" Style="{StaticResource Small}">
+                                    <Label.FormattedText>
+                                        <FormattedString>
+                                            <Span Text="{Binding Origin}" />
+                                            <Span Text="  ·  " />
+                                            <Span Text="{Binding Roast}" />
+                                            <Span Text=" roast" />
+                                        </FormattedString>
+                                    </Label.FormattedText>
+                                </Label>
+                                <Label Grid.Row="2" Grid.ColumnSpan="2" Text="{Binding Notes}" Style="{StaticResource Body}" FontSize="15" />
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </BindableLayout.ItemTemplate>
+            </VerticalStackLayout>
+        </VerticalStackLayout>
+    </ScrollView>
+</local:SitePage>
