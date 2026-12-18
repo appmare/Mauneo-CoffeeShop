@@ -5,7 +5,8 @@ A small coffee roastery's app, built with .NET MAUI and served as a website by
 
 - **A website navbar** from an ordinary `TabbedPage` (Island style, a menu button on phones).
 - **Page addresses**: `/menu`, `/visit`, and `/menu/3/huila-las-flores` for each coffee. Links, reloads and Back work.
-- **Search engines**: a description per page, real `<h1>`/`<h2>` headings, crawlable links, a sitemap and robots file.
+- **Search engines**: a description per page, titles like "Menu · Harbor Coffee", real `<h1>`/`<h2>` headings,
+  crawlable links, a sitemap and robots file, and a real 404 for a coffee that isn't on the menu (`/menu/999`).
 - **Server-only code**: the website reads the menu from a SQLite database and stores messages in it.
   The phone apps don't ship the database code; they use the menu built into the app.
 - **Deploying**: a Dockerfile that publishes one native Linux binary with NativeAOT.
@@ -54,6 +55,7 @@ app.MapMauiWeb(() => MauiProgram.CreateMauiApp(b =>
 }), options =>
 {
     options.Title = "Harbor Coffee";
+    options.TitleFormat = "{0} · Harbor Coffee";
     options.LicenseKey = builder.Configuration["MauiWeb:LicenseKey"];
     foreach (var coffee in database.GetCoffees())
         options.SitemapPaths.Add(coffee.Link);
@@ -61,7 +63,9 @@ app.MapMauiWeb(() => MauiProgram.CreateMauiApp(b =>
 ```
 
 Each coffee's page takes its id from the address and gives it back, so the address always matches the coffee shown
-(`ViewModels/CoffeeViewModel.cs`, `IQueryAttributable` and `IWebRouteValues`).
+(`ViewModels/CoffeeViewModel.cs`, `IQueryAttributable` and `IWebRouteValues`). Links and the sitemap use the same
+address, `/menu/3/huila-las-flores`, built with `WebRoutes.Slug` (`Models/Coffee.cs`). When the id names no coffee,
+the view model sets `IsMissing`, and the page's `mw:Seo.NotFound="{Binding IsMissing}"` makes the server answer 404.
 
 ## Put it online
 
