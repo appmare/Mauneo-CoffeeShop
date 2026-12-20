@@ -3,7 +3,7 @@ using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using HarborCoffee.Models;
 using HarborCoffee.Services;
-using MauiWeb.Navigation;
+using Mauneo.Navigation;
 
 namespace HarborCoffee.ViewModels;
 

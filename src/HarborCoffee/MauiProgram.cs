@@ -1,7 +1,7 @@
 using HarborCoffee.Pages;
 using HarborCoffee.Services;
 using HarborCoffee.ViewModels;
-using MauiWeb.Navigation;
+using Mauneo.Navigation;
 using Microsoft.Extensions.Logging;
 
 namespace HarborCoffee;
@@ -9,7 +9,7 @@ namespace HarborCoffee;
 public static class MauiProgram
 {
     // The phone and desktop apps call CreateMauiApp(). The website (HarborCoffee.Web) passes its own setup
-    // through the hook: UseMauiWeb(), and services that only exist on the server, such as the database.
+    // through the hook: UseMauneo(), and services that only exist on the server, such as the database.
     public static MauiApp CreateMauiApp(Action<MauiAppBuilder>? platform = null)
     {
         var builder = MauiApp.CreateBuilder();

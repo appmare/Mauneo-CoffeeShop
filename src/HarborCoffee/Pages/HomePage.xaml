@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <local:SitePage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             xmlns:mw="clr-namespace:MauiWeb;assembly=MauiWeb.Controls"
+             xmlns:mw="clr-namespace:Mauneo;assembly=Mauneo.Controls"
              xmlns:local="clr-namespace:HarborCoffee.Pages"
              x:Class="HarborCoffee.Pages.HomePage"
              Title="Home"

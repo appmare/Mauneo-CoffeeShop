@@ -1,7 +1,7 @@
 using HarborCoffee;
 using HarborCoffee.Services;
 using HarborCoffee.Web.Data;
-using MauiWeb.Hosting;
+using Mauneo.Hosting;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -11,11 +11,11 @@ database.EnsureCreated();
 
 var app = builder.Build();
 
-// Every visitor gets their own instance of the MAUI app. The hook adds MauiWeb and the server-only services,
+// Every visitor gets their own instance of the MAUI app. The hook adds Mauneo and the server-only services,
 // which replace the app's built-in menu and inbox: all visitors read and write the same database.
-app.MapMauiWeb(() => MauiProgram.CreateMauiApp(b =>
+app.MapMauneo(() => MauiProgram.CreateMauiApp(b =>
 {
-    b.UseMauiWeb();
+    b.UseMauneo();
     b.Services.AddSingleton<ICoffeeMenu>(new DatabaseCoffeeMenu(database));
     b.Services.AddSingleton<IMessageInbox>(new DatabaseMessageInbox(database));
 }), options =>
@@ -28,8 +28,8 @@ app.MapMauiWeb(() => MauiProgram.CreateMauiApp(b =>
     options.ColorScheme = "light";
 
     // Free on localhost and private hosts. A public domain reads its key from configuration:
-    // MauiWeb__LicenseKey or MAUIWEB_LICENSE_KEY as an environment variable, never in the repository.
-    options.LicenseKey = builder.Configuration["MauiWeb:LicenseKey"];
+    // Mauneo__LicenseKey or MAUNEO_LICENSE_KEY as an environment variable, never in the repository.
+    options.LicenseKey = builder.Configuration["Mauneo:LicenseKey"];
 
     // The sitemap lists the tabs by itself; each coffee's page is added here.
     foreach (var coffee in database.GetCoffees())

@@ -1,4 +1,4 @@
-using MauiWeb.Navigation;
+using Mauneo.Navigation;
 
 namespace HarborCoffee.Models;
 
@@ -8,6 +8,6 @@ public sealed record Coffee(int Id, string Name, string Origin, string Roast, st
     public string PriceText => Price.ToString("C", System.Globalization.CultureInfo.GetCultureInfo("en-US"));
 
     /// <summary>The coffee's web address, the same in links, the sitemap and the page's canonical address
-    /// (WebRoutes.Slug makes the name part the way MauiWeb does).</summary>
+    /// (WebRoutes.Slug makes the name part the way Mauneo does).</summary>
     public string Link => $"/menu/{Id}/{WebRoutes.Slug(Name)}";
 }
