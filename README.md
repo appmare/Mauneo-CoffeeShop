@@ -77,7 +77,7 @@ docker run -p 8080:8080 -v harbor-data:/data -e MAUNEO_LICENSE_KEY="MW1.…" har
 The Dockerfile builds only the website's part of the app (`-p:TargetFrameworks=net11.0`), so the build image
 doesn't need the Android or iOS workloads. Allow WebSockets on your host, and use sticky sessions if you run more
 than one instance. The [deploy guide](https://mauneo.com/deploy.html) has setups for Google Cloud Run,
-Azure App Service and a Linux server. A live domain needs a license, from $249 a year.
+Azure App Service and a Linux server. A site in production needs a license for each developer, from $599 a year.
 
 ## More samples
 
