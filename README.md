@@ -1,7 +1,7 @@
 # Harbor Coffee: a .NET MAUI app and a real website from the same code
 
 A small coffee roastery's app, built with .NET MAUI and served as a website by
-[Mauneo](https://mauneo.appmare.com). It shows what a real site needs, in plain MAUI code:
+[Mauneo](https://mauneo.com). It shows what a real site needs, in plain MAUI code:
 
 - **A website navbar** from an ordinary `TabbedPage` (Island style, a menu button on phones).
 - **Page addresses**: `/menu`, `/visit`, and `/menu/3/huila-las-flores` for each coffee. Links, reloads and Back work.
@@ -76,7 +76,7 @@ docker run -p 8080:8080 -v harbor-data:/data -e MAUNEO_LICENSE_KEY="MW1.…" har
 
 The Dockerfile builds only the website's part of the app (`-p:TargetFrameworks=net11.0`), so the build image
 doesn't need the Android or iOS workloads. Allow WebSockets on your host, and use sticky sessions if you run more
-than one instance. The [deploy guide](https://mauneo.appmare.com/deploy.html) has setups for Google Cloud Run,
+than one instance. The [deploy guide](https://mauneo.com/deploy.html) has setups for Google Cloud Run,
 Azure App Service and a Linux server. A live domain needs a license, from $249 a year.
 
 ## More samples
