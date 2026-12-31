@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- The app as plain web files that run in the visitor's browser. Next to it, HarborCoffee.Web runs the same app on a server.
+       dotnet run      serves it on http://localhost:5290
+       dotnet publish  writes the site to bin/Release/net11.0/publish/wwwroot (needs Node.js 22 or later) -->
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <MauneoTitle>Harbor Coffee</MauneoTitle>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="AppMare.Mauneo.Maui.Browser" Version="1.4.2-preview.3" />
+    <ProjectReference Include="..\HarborCoffee\HarborCoffee.csproj" />
+  </ItemGroup>
+
+</Project>
