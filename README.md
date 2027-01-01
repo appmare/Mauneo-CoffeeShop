@@ -41,7 +41,7 @@ dotnet run                  # http://localhost:5290
 dotnet publish -c Release   # the site: bin/Release/net11.0/publish/wwwroot
 ```
 
-It uses [AppMare.Mauneo.Maui.Browser](https://www.nuget.org/packages/AppMare.Mauneo.Maui.Browser) 1.4.2-preview.3. Which of the two
+It uses [AppMare.Mauneo.Maui.Browser](https://www.nuget.org/packages/AppMare.Mauneo.Maui.Browser) 1.4.2-preview.5. Which of the two
 to choose: [Mauneo's documentation](https://mauneo.com/docs.html#browser).
 
 ## How it fits together

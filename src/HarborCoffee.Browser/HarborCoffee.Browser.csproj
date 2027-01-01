@@ -9,7 +9,7 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="AppMare.Mauneo.Maui.Browser" Version="1.4.2-preview.3" />
+    <PackageReference Include="AppMare.Mauneo.Maui.Browser" Version="1.4.2-preview.5" />
     <ProjectReference Include="..\HarborCoffee\HarborCoffee.csproj" />
   </ItemGroup>
 
