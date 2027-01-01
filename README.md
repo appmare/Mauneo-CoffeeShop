@@ -100,6 +100,10 @@ Azure App Service and a Linux server. A site in production needs a license for e
 - [Mauneo-Starter-SingleProject](https://github.com/appmare/Mauneo-Starter-SingleProject): the same in one project.
 - Or start from a template: `dotnet new install AppMare.Mauneo.Templates`, then `dotnet new mauneo -n MyApp`.
 
+## More samples
+
+All the samples, questions and bug reports are in [Mauneo: web support for .NET MAUI](https://github.com/appmare/Mauneo-Maui-Web).
+
 ## License
 
 This sample is MIT. Mauneo itself is a commercial package by [AppMare](https://appmare.com), free for local development.
